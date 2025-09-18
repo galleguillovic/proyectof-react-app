@@ -1,0 +1,45 @@
+
+.home-container {
+  margin-top: 100px;
+  margin-bottom: 100px;
+  display: row;
+}
+
+.home-stats {
+  display: flex;
+  flex-direction: row;
+  gap: 2rem;
+  margin-top: 10px;
+  justify-content: center;
+}
+
+.Card-box{
+  width: 550px;
+  height: 120px;
+  margin-bottom: 40px;
+}
+
+.card-content-flex {
+  display: flex;
+  align-items: center; 
+  gap: 16px; 
+}
+
+.card-icon {
+  display: flex;
+  align-items: center;
+  margin: 0px 20px 0px 20px;
+  color: #9a32d6; 
+}
+
+.card-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.home-products{
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 60px;
+}

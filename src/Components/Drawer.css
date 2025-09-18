@@ -1,0 +1,23 @@
+.custom-drawer .MuiDrawer-paper {
+  background-color: #c99dd3 !important; 
+  color: white !important;
+  width: 220px;                        
+  padding: 10px;
+  transition: all 0.3s ease-in-out;    
+}
+
+.custom-drawer .MuiListItemButton-root {
+  color: rgb(255, 255, 255) !important;
+  border-radius: 8px;
+  margin: 5px 0px 5px 0px;
+}
+
+.custom-drawer .MuiListItemButton-root:hover {
+  background-color: #fff7d0ad !important; 
+  transform: translateX(5px);        
+  transition: all 0.2s ease-in-out;
+}
+
+.custom-drawer .MuiListItemIcon-root {
+  color: white !important;
+}

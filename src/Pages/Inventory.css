@@ -1,0 +1,22 @@
+.table-buttons{
+    margin-top: 90px;
+    justify-items: center;
+}
+
+
+.buttons{
+    display: flex;
+    gap: 700px;
+    justify-content: space-between;
+}
+
+
+
+.table-inventory {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 1200px;
+    margin-top: 20px;
+
+}

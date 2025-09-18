@@ -1,0 +1,33 @@
+.cardStyle {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%; 
+  width: 300px; 
+  max-width: 300px;
+  min-width: 250px; 
+  box-sizing: border-box;
+}
+
+.cardContentWrapper {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.contentP {
+  flex-grow: 1; 
+  word-wrap: break-word; 
+  overflow-wrap: break-word;
+}
+
+.cardButtonWrapper {
+  padding: 8px 16px;
+  display: flex;
+  justify-content: center;
+}
+
+.cardProductImage{
+    width: 270px;
+    height: 250px;
+}
