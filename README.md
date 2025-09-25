@@ -1,7 +1,9 @@
 # React App PILARTECNO - Galleguillo Victoria 
-¡Hola! Este es mi trabajo del modulo de React en el PoloTecnológico, siendo esta la segunda entrega. Puliré más la aplicación para su entrega final.
+¡Hola! Este es mi trabajo del modulo de React en el PoloTecnológico, siendo esta la última entrega. 
 
 Mi proyecto se trata de una aplicación web para la gestión de productos llamada, por el momento, "TuInventario". En esta aplicación mi objetivos eran poder visualizar los productos disponibles tanto en el inicio de la pagina como en un listado en su sección especifica. Tuve en mente hacer algo dinámico y con una interfaz sencilla y fácil de entender, tanto a la hora de visualizar los productos como a la de agregar más productos, eliminarlos, filtrarlos, buscarlos y editar su cantidad. Siento que con las enseñanzas de mis profesoras puedo llegar a hacer algo básico, pero funcional.
+
+Los cambios en esta última entrega son principalmente la aplicación de estilos, aunque también hice una revisión y borré archivos y funciones, los cuales cree en los principios del proyecto y luego  quedaron obsoletos mejorar la organizacón y estructura del proyecto. Especificamente "ListProducts.jsx" y su respectivo CSS dejaron de formar parte del flujo de la aplicación y "dividí" sus responsabilidades en los archivos "Home.jsx" y "Inventory.jsx".
 
 
 ¿Qué tecnologías usé?

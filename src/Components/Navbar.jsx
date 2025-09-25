@@ -11,22 +11,11 @@ export const Navbar = ({ setIsOpenDrawer }) => {
     <Box sx={{ flexGrow: 1 }}>
       <AppBar position="fixed" className="navbar">
         <Toolbar>
-          <IconButton
-            size="large"
-            edge="start"
-            aria-label="menu"
-            onClick={() => setIsOpenDrawer(true)}
-            sx={{ mr: 2, color: "#fff" }}
-          >
+          <IconButton size="large" edge="start" aria-label="menu" onClick={() => setIsOpenDrawer(true)} sx={{ mr: 2, color: "#fff" }}>
             <MenuIcon />
           </IconButton>
           
-          <Typography
-            variant="h6"
-            noWrap
-            sx={{ flexGrow: 1, cursor: "pointer" }}
-            onClick={() => navigate("/")}
-          >
+          <Typography variant="h6" noWrap sx={{ flexGrow: 1, cursor: "pointer" }} onClick={() => navigate("/")}>
             TuInventario
           </Typography>
         </Toolbar>

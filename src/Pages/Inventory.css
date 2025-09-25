@@ -3,14 +3,11 @@
     justify-items: center;
 }
 
-
 .buttons{
     display: flex;
     gap: 700px;
     justify-content: space-between;
 }
-
-
 
 .table-inventory {
     display: flex;
@@ -19,4 +16,29 @@
     width: 1200px;
     margin-top: 20px;
 
+}
+
+.search-product .MuiOutlinedInput-root {
+  background-color: #ffffff; 
+  border-radius: 6px;
+}
+
+.search-product .MuiOutlinedInput-root .MuiOutlinedInput-notchedOutline {
+  border-color: #436098;
+}
+
+.search-product .MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline {
+  border-color: #436098;
+}
+
+.search-product .MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline {
+  border-color: #436098;
+}
+
+.search-product .MuiInputLabel-root {
+  color: #436098;
+}
+
+.search-product .MuiInputLabel-root.Mui-focused {
+  color: #436098;
 }

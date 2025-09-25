@@ -16,15 +16,27 @@ const initialState = {
 
 export const AddProduct = () => {
   const [valueProduct, setValueProduct] = useState(initialState);
-  const navigate = useNavigate(); 
-
+  const navigate = useNavigate();
   const handleChange = (e) => {
     const { name, value } = e.target;
-    setValueProduct((prev) => ({ ...prev, [name]: value }));
+    setValueProduct({
+      ...valueProduct,
+      [name]: value,});
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (
+      !valueProduct.nombre.trim() ||
+      !valueProduct.descripcion.trim() ||
+      !valueProduct.precio ||
+      !valueProduct.stock ||
+      !valueProduct.categoria.trim()
+    ) {
+      alert("Por favor completa todos los campos obligatorios");
+      return;
+    }
+
     try {
       await addProduct({
         ...valueProduct,
@@ -33,8 +45,8 @@ export const AddProduct = () => {
       });
 
       alert("Se ha agregado con éxito");
-      setValueProduct(initialState); 
-      navigate("/"); 
+      setValueProduct(initialState);
+      navigate("/");
     } catch (err) {
       console.error(err);
       alert("Error al agregar producto");
@@ -44,68 +56,21 @@ export const AddProduct = () => {
   return (
   <div className="form-box">
     <Card className="form-title" component="form" onSubmit={handleSubmit} noValidate>
-      <CardHeader
-        title="Nuevo Producto"
-        subheader="Carga un producto al inventario"
-      />
+      <CardHeader title="Nuevo Producto" subheader="Carga un producto al inventario"/>
       <CardContent className="form-product">
         <Stack className="text-form" spacing={2}>
-          <TextField 
-            label="Nombre"
-            name="nombre"
-            value={valueProduct.nombre}
-            onChange={handleChange}
-            required
-            fullWidth
-          />
-          <TextField
-            label="Descripción"
-            name="descripcion"
-            value={valueProduct.descripcion}
-            onChange={handleChange}
-            required
-            fullWidth
-          />
-          <TextField
-            label="Precio"
-            name="precio"
-            type="number"
-            value={valueProduct.precio}
-            onChange={handleChange}
-            required
-            fullWidth
-          />
-          <TextField
-            label="Stock"
-            name="stock"
-            type="number"
-            value={valueProduct.stock}
-            onChange={handleChange}
-            required
-            fullWidth
-          />
-          <TextField
-            label="Categoría"
-            name="categoria"
-            value={valueProduct.categoria}
-            onChange={handleChange}
-            required
-            fullWidth
-          />
-           <TextField
-            type="file"
-            name="imagen"
+          <TextField label="Nombre" name="nombre" value={valueProduct.nombre} onChange={handleChange} required fullWidth/>
+          <TextField label="Descripción" name="descripcion" value={valueProduct.descripcion} onChange={handleChange} required fullWidth/>
+          <TextField label="Precio" name="precio" type="number" value={valueProduct.precio} onChange={handleChange} required fullWidth/>
+          <TextField label="Stock" name="stock" type="number" value={valueProduct.stock} onChange={handleChange} required fullWidth/>
+          <TextField label="Categoría" name="categoria" value={valueProduct.categoria} onChange={handleChange} required fullWidth/>
+          <TextField type="file" name="imagen"
             onChange={(e) => {
               const file = e.target.files[0];
               if (file) {
-                setValueProduct((prev) => ({ ...prev, imagen: URL.createObjectURL(file),
-      }));
-    }
-  }}
-  fullWidth
-/>  
+                setValueProduct((prev) => ({ ...prev, imagen: URL.createObjectURL(file),})); }}} fullWidth/>  
 
-          <Button type="submit" variant="contained">
+          <Button type="submit"  className="Button">
             Guardar producto
           </Button>
         </Stack>

@@ -1,23 +1,37 @@
 .form-box{
-    margin-top: 100px;
-    margin-bottom: 100px;
-    display: flex;
-    justify-content: center;
+  margin-top: 100px;
+  margin-bottom: 100px;
+  display: flex;
+  justify-content: center;
 }
 
 .form-tittle{
-    margin-bottom: 0;
+  margin-bottom: 0;
 }
 
 .form-product {
-    margin-top: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 680px;
-    height: 490px;
+  margin-top: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 680px;
+  height: 490px;
 }
 
 .text-form {
-    width: 600px;
+  width: 600px;
+}
+
+.Button{
+  border: 2px solid #4790f9 !important;
+  color: #4790f9 !important;
+  text-transform: uppercase;
+  font-weight: 500;
+  transition: all 0.3s ease-in-out;
+}
+
+.Button:hover {
+  background-color: #4790f9 !important;
+  color: #fff !important;
+  border-color: #4790f9 !important;
 }

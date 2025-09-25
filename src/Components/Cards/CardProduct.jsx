@@ -17,13 +17,13 @@ return (
             className="cardProductImage"
           />
           <Typography variant="h6">{product?.nombre}</Typography>
-          <Typography variant="body1">💲 {product?.precio}</Typography>
-          <Typography variant="body2">Cantidad: {product?.stock}</Typography>
+          <Typography variant="subtitle1"> $ {product?.precio}</Typography>
+          <Typography variant="subtitle2">Cantidad: {product?.stock}</Typography>
 
           {showMore && (
             <>
-              <Typography variant="body2">Categoría: {product?.categoria}</Typography>
-              <Typography variant="body2">Descripción: {product?.descripcion}</Typography>
+              <Typography variant="subtitle2">Categoría: {product?.categoria}</Typography>
+              <Typography variant="subtitle2">Descripción: {product?.descripcion}</Typography>
             </>
           )}
         </CardContent>
@@ -31,6 +31,7 @@ return (
         <div className="cardButtonWrapper">
           <Button
             variant="outlined"
+            className='CardButton'
             onClick={() => setShowMore((prev) => !prev)}
           >
             {showMore ? "Mostrar menos" : "Mostrar más"}

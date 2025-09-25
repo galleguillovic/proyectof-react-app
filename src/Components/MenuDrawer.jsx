@@ -20,7 +20,7 @@ export const MenuDrawer = ({ isOpenDrawer, setIsOpenDrawer }) => {
   ];
 
   return (
-    <Drawer
+    <Drawer className="drawer"
       anchor="left"
       open={isOpenDrawer}
       onClose={() => setIsOpenDrawer(false)}

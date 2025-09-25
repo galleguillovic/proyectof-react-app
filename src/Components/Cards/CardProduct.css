@@ -27,6 +27,20 @@
   justify-content: center;
 }
 
+.CardButton{
+  border: 1px solid #4790f9 !important;
+  color: #4790f9 !important;
+  text-transform: uppercase;
+  font-weight: 500;
+  transition: all 0.3s ease-in-out;
+}
+
+.CardButton:hover {
+  background-color: #4790f9 !important;
+  color: #fff !important;
+  border-color: #4790f9 !important;
+}
+
 .cardProductImage{
     width: 270px;
     height: 250px;

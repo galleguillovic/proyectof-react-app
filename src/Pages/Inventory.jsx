@@ -13,17 +13,16 @@ export const Inventory = () => {
   const [search, setSearch] = useState("");
   const [anchorEl, setAnchorEl] = useState(null);
   const [filteredProducts, setFilteredProducts] = useState([]);
-
   const open = Boolean(anchorEl);
 
-  useEffect(() => {
-    try {
-      const unsubscribe = subscribeToProducts((updatedProducts) => {
-        setProducts(updatedProducts);
-        setFilteredProducts(updatedProducts);
-        setIsLoading(false);
-      });
-      return () => unsubscribe();
+useEffect(() => {
+  try {
+    const unsubscribe = subscribeToProducts((updatedProducts) => {
+      setProducts(updatedProducts);
+      setFilteredProducts(updatedProducts);
+      setIsLoading(false);
+    });
+    return () => unsubscribe();
     } catch (err) {
       setError("Error al cargar productos");
       setIsLoading(false);
@@ -72,45 +71,27 @@ export const Inventory = () => {
     return <Typography>No hay productos en el inventario</Typography>;
 
   return (
-    <div className="table-buttons">
-      <Box>
-      <div className="buttons">
-        {/* Botón Filtrar */}
-          <Button
-            variant="contained"
-            startIcon={<TuneIcon />}
-            sx={{
-              backgroundColor: "#7502aaff",
-              "&:hover": { backgroundColor: "#7502aaff" },
-            }}
-            onClick={handleClick}
-          >
-            Filtrar por
-          </Button>
-          <Menu anchorEl={anchorEl} open={open} onClose={handleClose}>
-            <MenuItem onClick={() => handleFilter("az")}>Nombre A-Z</MenuItem>
-            <MenuItem onClick={() => handleFilter("precioAsc")}>
-              Precio menor a mayor
-            </MenuItem>
-            <MenuItem onClick={() => handleFilter("precioDesc")}>
-              Precio mayor a menor
-            </MenuItem>
-          </Menu>
+  <div className="table-buttons">
+  <Box>
+    <div className="buttons"> {/* Botón Filtrar */}
+      <Button variant="contained" startIcon={<TuneIcon />} sx={{backgroundColor: "#436098", 
+      "&:hover": { backgroundColor: "#637db8" },}} onClick={handleClick}>
+        Filtrar por
+      </Button>
+      <Menu anchorEl={anchorEl} open={open} onClose={handleClose}>
+        <MenuItem onClick={() => handleFilter("az")}>Nombre A-Z</MenuItem>
+        <MenuItem onClick={() => handleFilter("precioAsc")}> Precio menor a mayor </MenuItem>
+        <MenuItem onClick={() => handleFilter("precioDesc")}> Precio mayor a menor </MenuItem>
+      </Menu>
 
         {/* Buscador */}
-        <TextField
-          className="search-product"
-          label="Buscar producto..."
-          variant="outlined"
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          size="small"
-        />
-      </div>
-      </Box>
+        <TextField className="search-product" label="Buscar producto..." variant="outlined"
+          value={search} onChange={(e) => setSearch(e.target.value)} size="small"/>
+    </div>
+  </Box>
+      
 
-      {/* Tabla control de inventario */}
-      <div className="table-inventory">
+    <div className="table-inventory"> {/* Tabla control de inventario */}
       <TableContainer component={Paper}>
         <Table>
           <TableHead>
@@ -129,26 +110,17 @@ export const Inventory = () => {
                 <TableCell>{product.categoria}</TableCell>
                 <TableCell>${product.precio}</TableCell>
                 <TableCell>
-                  <IconButton
-                    onClick={() => handleStockChange(product._id, -1)}
-                    size="small"
-                  >
-                    <Remove />
+                  <IconButton onClick={() => handleStockChange(product._id, -1)} size="small" >
+                    <Remove/>
                   </IconButton>
                   {product.stock}
-                  <IconButton
-                    onClick={() => handleStockChange(product._id, +1)}
-                    size="small"
-                  >
+                  <IconButton onClick={() => handleStockChange(product._id, +1)} size="small">
                     <Add />
                   </IconButton>
                 </TableCell>
                 <TableCell>
-                  <IconButton
-                    onClick={() => handleDelete(product._id)}
-                    color="error"
-                  >
-                    <DeleteIcon />
+                  <IconButton onClick={() => handleDelete(product._id)} color="primary">
+                    <DeleteIcon/>
                   </IconButton>
                 </TableCell>
               </TableRow>
@@ -156,7 +128,7 @@ export const Inventory = () => {
           </TableBody>
         </Table>
       </TableContainer>
-      </div>
     </div>
+  </div>
   );
 };
